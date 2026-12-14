@@ -281,6 +281,16 @@ enabled, the relocation route is ignored. The cycle stops safely when the
 source/currency runs out, the destination fills up, or an item cannot be priced
 or moved reliably.
 
+##### Resume crafting
+
+![Resume crafting: check positions or discard progress](img_en/resume_craft.annotated.png)
+
+1. **Resume crafting** continues an unfinished batch of 1×1 items. Wait for other tasks to finish. Use stash crafting or **Craft and price**. If the program could not determine the outcome of a currency action, it blocks resumption.
+2. **Recheck sources** is off by default. The program uses saved positions. Turn it on to verify item positions and sizes. If no positions were saved, the program always scans the sources.
+3. **Forget saved progress…** clears the previous batch. Remove finished items before clearing progress and starting another batch.
+
+**Do not swap items manually.** Even if the sizes match, rechecking cannot reconstruct crafting history after you replace or move items.
+
 #### 2.1.2 The "Evaluate & list for sale" block
 
 Prices items from the source tabs against the market and lists them across
@@ -309,6 +319,17 @@ distribution across the shops.
 | 16 | 🎒 Price the inventory | Prices all items in the character's inventory (open the inventory with the I key). The result goes to Pre-sale. | Price the loot in your bag. |
 | 17 | 🔬 Check under cursor | Waits 3 seconds, reads the one item under the mouse and finds a price. The result goes to Pre-sale. | Quickly ask the price of one item. |
 | 18 | 📤 List items | Lists the accumulated Pre-sale. The items must sit in the same cells where they were scanned — the program verifies each one before listing. | After "Price the stash/inventory". |
+
+##### Resume pricing and selling
+
+![Reuse saved prices and rescan sources](img_en/resume_sale.annotated.png)
+
+1. **Resume with saved prices** is available when crafting and selling have stopped and the current league has saved prices. Select sources and, if listing items, destinations. In the dialog, leave **Use saved prices** on to request only missing quotes.
+2. **Rescan sources** is on by default. A full scan is required if there is no snapshot or if you turn off saved prices. Otherwise, with rescanning off, the program checks occupied cells and reads new items. If occupied cells disappear or item dimensions are ambiguous, it rereads the entire tab.
+
+**Leave rescanning on after manual changes.** A quick check can miss a replacement in the same cell. Rescanning verifies items; it does not refresh every price.
+
+Choose **Finish pricing only** or **Finish pricing and sell**. If all prices are ready, choose **Preview** or **List at saved prices**.
 
 #### 2.1.3 The "Price re-check & repricing" block
 
@@ -391,6 +412,33 @@ and "Price preview".
 | 8 | Listings table | All listings with prices and age. The 🔒 lock (right-click → price lock) protects a listing's price from the re-check. | The main list. |
 | 9 | ⚙ Shop maintenance | A collapsed section: "✏ Edit the selected listing's price", "🧹 Unlist selected", "🧹 Unlist all active (in DB)", "delete automatically at startup", "older than (days):", "🧹 Delete old sold…". Only the database records change — items in the game are not touched. | Manual cleanup after you cleared the shop yourself. |
 | 10 | ▶ Log | The tab's operation log. | Follow the operations. |
+
+#### Grouping and shop maintenance
+
+![Shop maintenance and listing groups](img_en/shop_tools.annotated.png)
+
+Expand **⚙ Shop maintenance**. Editing prices or unlisting here changes only the local database, not the items in the game.
+
+1. Select a listing and click **Edit the selected listing's price**.
+2. Use Ctrl or Shift to select several listings, then click **Unlist selected**. The adjacent button removes **all active listings** from the active list in the database.
+3. Set the retention period for sold and removed listings (default: 7 days). Run cleanup manually or enable automatic cleanup at startup, which is off by default. Deleted records no longer count toward sales statistics.
+4. **Group by item type** organizes listings into categories and subcategories. Open individual groups or use **Expand all** / **Collapse all**. The program remembers which groups are open.
+
+#### Sales statistics
+
+Click **Sales…** in **Shop → Listings** or on the **Management** tab.
+
+![Sales statistics: choose a reporting period](img_en/sales_period.annotated.png)
+
+1. Choose a preset such as **7 days**.
+2. For a custom range, enter both dates in YYYY-MM-DD format and click **Refresh**.
+3. Adjust the slider to change the number of days within the selected period.
+
+Select shops and a currency for totals. Compare totals under **By shop**, then review **Sold items** or **Removed items**. **Price history** shows up to 50 recent changes within the period.
+
+A sale is inferred when a listing disappears or is marked sold manually. This does not confirm a transaction. Totals depend on retained records and saved exchange rates. Missing rates make totals incomplete.
+
+#### Price preview
 
 ![Shop tab — Price preview](img_en/shop_preview.annotated.png)
 
@@ -747,6 +795,28 @@ response time are shown. Up to 20 proxies at once; "⏹ Stop" aborts the
 test. The trade site is not touched by this test.
 
 ![Pool test window](img_en/win_proxy_test.png)
+
+### 2.8 Overlay and multi-scan
+
+Click **Enable overlay**, hover over an item in the active PoE2 window and press **Alt+W**. Change the shortcut in **Overlay settings**. Search runs automatically by default. The screenshot shows manual mode.
+
+![Overlay card: configure a manual search](img_en/price_card.annotated.png)
+
+1. Expand **Search mods**. The counter shows how many modifiers are selected.
+2. Check a modifier. **Mine** shows the value on your item. **Min** and **Max** set the search range. For example, for a ring with +72 Life you could search for rings with at least 60.
+3. Click **Search** to apply your filters. Press **Esc** to close the card.
+
+#### Queue and item highlights
+
+Open **Multi-scan**. Hover over each item and press the same shortcut without waiting for the previous result.
+
+![Multi-scan: queue, highlights, prices and collection controls](img_en/scan_queue.annotated.png)
+
+1. **Queue** shows the current batch. **History** keeps up to 100 recent scans.
+2. Choose where the panel appears: **Always on top** or **Game only**.
+3. Enable **Highlight scanned positions** to unlock **Show prices on items**. If the program cannot confirm a position, the item stays in the queue without a marker.
+4. Match the marker number to the queue row. Open the card with **Alt+left click** or **Alt+right click** on the marker. You can replace Alt+left click with Ctrl+left click, Shift+left click or a click on the number. Normal dragging still works.
+5. **Pause** suspends processing without stopping collection. **Stop collecting** restores single scans. **Resume collecting** adds items to the queue again. If automatic search is off, click **Price queue**.
 
 ---
 
